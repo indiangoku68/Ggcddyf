@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORI & Me - 4 Month Anniversary</title>
+<style>
+  /* Reset */
+  body, html { margin:0; padding:0; font-family: Arial, sans-serif; background: #ffe6f0; color:#222; overflow-x:hidden; }
+
+  /* Page styles */
+  .page { display:none; width:100%; min-height:100vh; padding:50px 20px; box-sizing:border-box; overflow-y:auto; transition: all 0.5s ease; }
+  .page.active { display:block; }
+
+  h1 { color:#d6336c; text-align:center; margin-bottom:20px; font-size: clamp(1.8rem, 5vw, 3em); }
+  p { max-width:800px; margin:10px auto; font-size: clamp(1rem, 2.5vw, 1.2em); line-height:1.6; text-align:center; }
+
+  /* Buttons */
+  button { padding:10px 20px; margin:10px; border:none; border-radius:25px; cursor:pointer; background:#ff66a3; color:#fff; font-size:1em; transition:0.3s; }
+  button:hover { background:#ff4d94; transform:scale(1.05); }
+
+  /* Pheras */
+  .pheras-container { display:flex; justify-content:center; margin:20px 0; flex-wrap:wrap; }
+  .phera { width:50px; height:50px; border-radius:50%; border:4px solid gold; margin:10px; opacity:0; box-shadow:0 0 15px gold; }
+  .phera.active { animation:glowPhera 1s forwards; }
+  @keyframes glowPhera { 0% { opacity:0; transform:scale(0.5); } 100% { opacity:1; transform:scale(1); } }
+
+  /* 100 Reasons */
+  .reason { opacity:0; transition: opacity 0.8s; margin:5px 0; }
+  .reason.visible { opacity:1; }
+
+  /* Floating hearts */
+  .heart { position:absolute; width:20px; height:20px; background:red; transform:rotate(45deg); animation:floatUp linear infinite; opacity:0.8; }
+  .heart::before, .heart::after { content:""; position:absolute; width:20px; height:20px; background:red; border-radius:50%; }
+  .heart::before { top:-10px; left:0; }
+  .heart::after { left:10px; top:0; }
+  @keyframes floatUp { 0% { transform: translateY(0) rotate(45deg); opacity:0.8; } 100% { transform: translateY(-120vh) rotate(45deg); opacity:0; } }
+
+  /* Mobile adjustments */
+  @media (max-width:600px){
+      .page { padding:30px 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hearts -->
+<div id="heartContainer"></div>
+
+<!-- Pages -->
+<div class="page active" id="page1">
+  <h1>Our Accidental Love Story 💍</h1>
+  <p>This is a small website for HORI. Today marks 4 months of us, and somehow in the middle of everything, we even accidentally took pheras like a married couple. Welcome to our story ❤️</p>
+  <button onclick="nextPage()">Start</button>
+</div>
+
+<div class="page" id="page2">
+  <h1>First Time We Met</h1>
+  <p>Not exactly the first time, but the moment I really noticed you was when the Hindi students of Section C moved to B and A. You were sitting calmly in the corner, composed and smart-looking. I felt intimidated yet intrigued.</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page3">
+  <h1>Closeness</h1>
+  <p>My friendship with Topi led me to meet you more often. From assemblies to birthdays, we exchanged Instagram IDs, talked late nights, and our friendship became so close it felt like a relationship already.</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page4">
+  <h1>When Things Felt Different</h1>
+  <p>Farewell night made me feel closer than ever. I lent my coat, brushed your hair, and felt comfortable around you. Summer camp confirmed that you were at the center of my life. 6th November holds a core feeling I’ll never forget.</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page5">
+  <h1>The Mandir Incident</h1>
+  <p>Our visit to the mandir on 27th February turned into something unforgettable. We took 4 pheras — and in Assamese, 4 pheras mean marriage. So technically… we accidentally got married ❤️</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page6">
+  <h1>The 4 Pheras 💍</h1>
+  <p>Without planning, we took 4 pheras, completing an accidental marriage in Assamese tradition.</p>
+  <div class="pheras-container">
+    <div class="phera" id="phera1"></div>
+    <div class="phera" id="phera2"></div>
+    <div class="phera" id="phera3"></div>
+    <div class="phera" id="phera4"></div>
+  </div>
+  <button onclick="animatePheras()">See Pheras</button>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page7">
+  <h1>Four Months of Us</h1>
+  <p>First hugs in the library storage, first kiss on the staircase outside closed shops, glances, smiles, disagreements, broken expectations — yet we survived. Every memory made us stronger, more comfortable, and closer ❤️</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page8">
+  <h1>100 Things I Love About You</h1>
+  <div id="reasons-container"></div>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page9">
+  <h1>Looking Ahead</h1>
+  <p>We’re entering LDR for studies. Distance is scary, but these months proved our love is strong enough. Messages, calls, small surprises will keep us connected. We’ll reunite stronger, because we’re already married in spirit ❤️</p>
+  <button onclick="prevPage()">Back</button>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<div class="page" id="page10">
+  <h1>Happy 4 Month Anniversary ❤️</h1>
+  <p>HORI, these 4 months of laughter, arguments, comfort, first hugs, first kisses, and accidental pheras… every second has been unforgettable. Even if LDR lasts months, our hearts are together. Love you forever ❤️</p>
+  <button onclick="prevPage()">Back</button>
+</div>
+
+<script>
+let currentPage = 1;
+const totalPages = 10;
+
+function showPage(n){
+  for(let i=1;i<=totalPages;i++){
+    document.getElementById('page'+i).classList.remove('active');
+  }
+  document.getElementById('page'+n).classList.add('active');
+}
+
+function nextPage(){
+  if(currentPage<totalPages) currentPage++;
+  showPage(currentPage);
+}
+
+function prevPage(){
+  if(currentPage>1) currentPage--;
+  showPage(currentPage);
+}
+
+// Animate pheras
+function animatePheras(){
+  for(let i=1;i<=4;i++){
+    setTimeout(()=>{ document.getElementById('phera'+i).classList.add('active'); }, i*1000);
+  }
+}
+
+// Floating hearts
+function createHeart(){
+  const heart=document.createElement('div');
+  heart.classList.add('heart');
+  heart.style.left=Math.random()*window.innerWidth+'px';
+  heart.style.animationDuration=(3+Math.random()*3)+'s';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+// 100 reasons
+const reasonsContainer=document.getElementById('reasons-container');
+for(let i=1;i<=101;i++){
+  const p=document.createElement('p');
+  p.classList.add('reason');
+  p.textContent=i<101 ? `Reason ${i}: Something special I love about you ❤️` : `Reason 101: And there are even more ❤️`;
+  reasonsContainer.appendChild(p);
+  setTimeout(()=>p.classList.add('visible'),i*50);
+}
+</script>
+
+</body>
+</html>
